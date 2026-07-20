@@ -114,7 +114,7 @@ def export_code(model, data_path: str = "YOUR_DATA.csv") -> str:
         lines.append("from sklearn.metrics import mean_absolute_error, r2_score")
     lines.append(estimator_import)
     lines.append("")
-    lines.append(f'DATA_PATH = "{data_path}"')
+    lines.append(f"DATA_PATH = {data_path!r}")
     lines.append(f'TARGET = "{target}"')
     random_state = meta.get("random_state", 42)
     test_size = meta.get("test_size", 0.2)
