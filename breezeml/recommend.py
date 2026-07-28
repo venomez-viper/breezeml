@@ -65,7 +65,7 @@ class Recommender:
         item_col: str,
         rating_col: str | None = None,
         show: bool = True,
-    ) -> "Recommender":
+    ) -> Recommender:
         """Build the user-item matrix and factorize it.
 
         Parameters

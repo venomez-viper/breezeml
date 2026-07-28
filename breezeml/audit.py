@@ -34,7 +34,7 @@ def _is_id_like(name: str, series: pd.Series, n_rows: int) -> bool:
     unique_ratio = series.nunique() / max(n_rows, 1)
     name_lower = name.lower()
     name_hit = any(
-        name_lower == hint or name_lower.endswith("_" + hint) or name_lower.endswith(hint)
+        name_lower == hint or name_lower.endswith(("_" + hint, hint))
         for hint in _ID_NAME_HINTS
     )
     return unique_ratio > 0.98 and (name_hit or not pd.api.types.is_float_dtype(series))

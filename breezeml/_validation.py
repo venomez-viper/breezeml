@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def check_df_target(df, target):
     """Validate that df is a pandas DataFrame and target is a valid column."""
     if not isinstance(df, pd.DataFrame):

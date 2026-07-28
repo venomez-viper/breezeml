@@ -1,8 +1,9 @@
 """2.0 unified Model surface: one coherent object from fit()."""
 import warnings
 
-import breezeml
 from sklearn.model_selection import train_test_split
+
+import breezeml
 
 warnings.filterwarnings("ignore")
 

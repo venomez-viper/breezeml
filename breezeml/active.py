@@ -298,10 +298,8 @@ def simulate(
     # Clamp the schedule to what the pool can actually supply.
     initial = max(1, min(initial, pool_size))
     budget = min(budget, pool_size)
-    if budget < initial:
-        budget = initial
-    if step < 1:
-        step = 1
+    budget = max(budget, initial)
+    step = max(step, 1)
 
     if initial < 5:
         warnings.warn(

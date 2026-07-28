@@ -1,4 +1,4 @@
-from breezeml import datasets, fit, save, load, predict
+from breezeml import datasets, fit, load, predict, save
 
 print("Running save/load test...")
 df = datasets.iris()

@@ -162,7 +162,7 @@ def check(model, new_df: pd.DataFrame, threshold: float = PSI_DRIFT) -> dict:
         "warning_columns": warning_cols,
         "missing_columns": missing_cols,
         "columns": columns,
-        "n_rows_checked": int(len(data)),
+        "n_rows_checked": len(data),
         "threshold": threshold,
         "summary": summary,
     }

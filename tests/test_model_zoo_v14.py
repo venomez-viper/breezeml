@@ -20,7 +20,7 @@ def diabetes():
 @pytest.mark.parametrize("algo", NEW_CLASSIFIERS)
 def test_new_classifier_trains(iris, algo):
     fn = getattr(classifiers, algo)
-    model, report = fn(iris, "species")
+    _model, report = fn(iris, "species")
     assert report["accuracy"] > 0.5, f"{algo}: {report}"
     assert "macro_f1" in report
 
@@ -28,7 +28,7 @@ def test_new_classifier_trains(iris, algo):
 @pytest.mark.parametrize("algo", NEW_REGRESSORS)
 def test_new_regressor_trains(diabetes, algo):
     fn = getattr(regressors, algo)
-    model, report = fn(diabetes, "target")
+    _model, report = fn(diabetes, "target")
     assert report["r2"] is not None, f"{algo}: {report}"
     assert "rmse" in report
 
@@ -48,13 +48,13 @@ def test_regressor_leaderboard_includes_new_models(diabetes):
 
 
 def test_new_models_tunable(iris):
-    model, params, report = classifiers.quick_tune(iris, "species", algo="hist_gradient_boosting", n_iter=3, cv=2)
+    _model, params, report = classifiers.quick_tune(iris, "species", algo="hist_gradient_boosting", n_iter=3, cv=2)
     assert params
     assert report["accuracy"] > 0.7
 
 
 def test_new_regressor_tunable(diabetes):
-    model, params, report = regressors.quick_tune(diabetes, "target", algo="extra_trees", n_iter=3, cv=2)
+    _model, params, _report = regressors.quick_tune(diabetes, "target", algo="extra_trees", n_iter=3, cv=2)
     assert params
 
 

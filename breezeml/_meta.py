@@ -57,7 +57,7 @@ def profile_data(df: pd.DataFrame, target: str) -> dict:
             outlier_columns.append(col)
 
     return {
-        "n_rows": int(len(df)),
+        "n_rows": len(df),
         "n_features": int(X.shape[1]),
         "numeric_columns": numeric,
         "categorical_columns": categorical,
@@ -112,7 +112,7 @@ def reference_stats(df: pd.DataFrame, target: str) -> dict:
         "numeric": ref_numeric,
         "categorical": ref_categorical,
         "missing_rates": missing_rates,
-        "n_rows": int(len(X)),
+        "n_rows": len(X),
     }
 
 

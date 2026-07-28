@@ -3,7 +3,7 @@
 Demonstrates Logistic Regression, Naive Bayes, Decision Tree, and Random Forest.
 """
 
-from breezeml import datasets, classifiers
+from breezeml import classifiers, datasets
 
 df = datasets.iris()
 print("=== BreezeML Classifiers Demo ===\n")

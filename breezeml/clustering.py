@@ -3,15 +3,23 @@ BreezeML Clustering (v0.2.9)
 Simple clustering helpers with light preprocessing.
 """
 from __future__ import annotations
+
 import numpy as np
 import pandas as pd
-
-from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import (
+    DBSCAN,
+    OPTICS,
+    AgglomerativeClustering,
+    Birch,
+    KMeans,
+    MeanShift,
+    SpectralClustering,
+)
 from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
-from sklearn.cluster import KMeans, AgglomerativeClustering, DBSCAN, Birch, MeanShift, OPTICS, SpectralClustering
 from sklearn.metrics import silhouette_score
 from sklearn.mixture import GaussianMixture
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
 
 
 def _prep_numeric(df: pd.DataFrame) -> np.ndarray:
@@ -117,7 +125,7 @@ def meanshift(df: pd.DataFrame, bandwidth: float | None = None):
     return {
         "model": model,
         "labels": labels,
-        "n_clusters_found": int(len(set(labels))),
+        "n_clusters_found": len(set(labels)),
         "silhouette": _silhouette_safe(X, labels)
     }
 

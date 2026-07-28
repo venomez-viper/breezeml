@@ -111,6 +111,7 @@ def test_import_breezeml_pulls_no_optional_packages():
         text=True,
         cwd=str(PACKAGE_DIR.parent),
         timeout=120,
+        check=False,
     )
     assert result.returncode == 0, result.stderr
     leaked = result.stdout.strip()

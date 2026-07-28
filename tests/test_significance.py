@@ -4,13 +4,12 @@ plus the self-implemented erfc and Student t approximations.
 """
 import numpy as np
 
-from breezeml import datasets
-from breezeml import classifiers
+from breezeml import classifiers, datasets
 from breezeml.significance import (
-    mcnemar,
-    paired_cv_ttest,
     _erfc,
     _t_two_sided_p,
+    mcnemar,
+    paired_cv_ttest,
 )
 
 

@@ -3,8 +3,7 @@ import json
 
 import pytest
 
-from breezeml import datasets
-from breezeml import mcp_server
+from breezeml import datasets, mcp_server
 
 
 @pytest.fixture(scope="module")

@@ -3,7 +3,7 @@
 Demonstrates KMeans, Agglomerative, and DBSCAN clustering.
 """
 
-from breezeml import datasets, clustering
+from breezeml import clustering, datasets
 
 df = datasets.wine()
 X = df.drop(columns=["class"])

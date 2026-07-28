@@ -1,4 +1,4 @@
-from breezeml import datasets, fit, predict, creator
+from breezeml import creator, datasets, fit, predict
 
 print("Easter Egg:", creator())
 df = datasets.iris()

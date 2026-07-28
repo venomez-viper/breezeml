@@ -123,7 +123,7 @@ def test_missing_target_raises_value_error():
 def test_valid_targets_no_weird_overlap():
     """A normal, fully valid target list trains without complaint."""
     df = _make_multilabel_df()
-    model, report = multi.multi_label(df, TARGETS_ML, show=False)
+    model, _report = multi.multi_label(df, TARGETS_ML, show=False)
     # features are exactly the non-target columns; no overlap issues.
     assert model.meta["profile"]["n_features"] == 3
 

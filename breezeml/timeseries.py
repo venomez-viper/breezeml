@@ -25,7 +25,7 @@ from sklearn.neighbors import KNeighborsRegressor
 from ._progress import ProgressBar
 from ._validation import check_df_target
 
-__all__ = ["make_features", "compare", "forecast"]
+__all__ = ["compare", "forecast", "make_features"]
 
 
 def _default_lags(n: int) -> tuple:
@@ -314,7 +314,7 @@ def forecast(
         "algo": algo,
         "lags": list(lags),
         "cv_folds": cv,
-        "n_observations": int(len(series)),
+        "n_observations": len(series),
     }
 
     # Refit on everything, then roll forward.

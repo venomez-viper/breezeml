@@ -1,7 +1,9 @@
-import pytest
 import pandas as pd
-from breezeml._validation import check_df_target
+import pytest
+
 from breezeml import fit
+from breezeml._validation import check_df_target
+
 
 def test_check_df_target_valid():
     df = pd.DataFrame({"a": [1, 2], "b": [3, 4]})

@@ -16,7 +16,11 @@ import time
 import warnings
 
 import pandas as pd
-from sklearn.model_selection import RandomizedSearchCV, cross_val_score, train_test_split
+from sklearn.model_selection import (
+    RandomizedSearchCV,
+    cross_val_score,
+    train_test_split,
+)
 from sklearn.pipeline import Pipeline
 
 from ._meta import build_meta

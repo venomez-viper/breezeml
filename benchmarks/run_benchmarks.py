@@ -69,6 +69,7 @@ def measure_import_time(statement: str) -> float:
             [sys.executable, "-c", statement],
             capture_output=True,
             timeout=300,
+            check=False,
         )
         elapsed = time.perf_counter() - start
         if result.returncode != 0:

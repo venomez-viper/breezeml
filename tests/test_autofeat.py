@@ -65,7 +65,7 @@ def test_engineer_target_preserved_and_counts_consistent():
 def test_engineer_output_is_model_ready():
     df = _raw_df()
     new, _ = breezeml.autofeat.engineer(df, "y", show=False)
-    model, report = breezeml.auto(new, "y")
+    _model, report = breezeml.auto(new, "y")
     assert report["accuracy"] >= 0.0  # trains without error
 
 

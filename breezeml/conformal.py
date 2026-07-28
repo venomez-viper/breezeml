@@ -70,10 +70,10 @@ from ._preprocessing import _build_preprocessor
 from ._validation import check_df_target
 
 __all__ = [
-    "ConformalRegressor",
     "ConformalClassifier",
-    "conformal_regressor",
+    "ConformalRegressor",
     "conformal_classifier",
+    "conformal_regressor",
 ]
 
 
@@ -289,7 +289,7 @@ class ConformalRegressor:
             "empirical_coverage": round(coverage, 4),
             "mean_interval_width": round(width, 4) if math.isfinite(width) else float("inf"),
             "alpha": self.alpha,
-            "n_eval": int(len(y)),
+            "n_eval": len(y),
             "n_calibration": int(self.n_calibration_),
             "normalized": self.normalize,
             "well_calibrated": bool(off <= 0.05),
@@ -440,9 +440,9 @@ class ConformalClassifier:
             "empirical_coverage": round(coverage, 4),
             "mean_set_size": round(mean_size, 4),
             "alpha": self.alpha,
-            "n_eval": int(len(y)),
+            "n_eval": len(y),
             "n_calibration": int(self.n_calibration_),
-            "n_classes": int(len(self.classes_)),
+            "n_classes": len(self.classes_),
             "well_calibrated": bool(off <= 0.05),
         }
         if show:

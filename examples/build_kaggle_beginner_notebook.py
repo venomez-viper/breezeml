@@ -44,7 +44,10 @@ Data comes as a table, like a spreadsheet. In Python this table is called a **Da
 Let's load the table and look at the first five rows:"""),
 
     code("""import glob
+from pathlib import Path
+
 import pandas as pd
+
 import breezeml
 
 csv_path = glob.glob("/kaggle/input/**/*.csv", recursive=True)[0]
@@ -135,12 +138,12 @@ Two parting gifts from the library.
 First, a **model card**: a short document describing what this model is, how it was tested, and its known weak points. Professionals ship one with every model:"""),
 
     code("""model.card("MODEL_CARD.md")
-print(open("MODEL_CARD.md").read())"""),
+print(Path("MODEL_CARD.md").read_text())"""),
 
     md("""Second, and this matters if you keep learning: `export()` writes the **plain scikit-learn code** that does everything we just did, with no BreezeML in it. Read it when you are ready. It is the code you would have written by hand, and one day you will:"""),
 
     code("""model.export("train_sklearn.py")
-print(open("train_sklearn.py").read())"""),
+print(Path("train_sklearn.py").read_text())"""),
 
     md("""## What you now know
 

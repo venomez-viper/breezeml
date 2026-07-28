@@ -1,8 +1,9 @@
-from breezeml import datasets, classifiers
+from breezeml import classifiers, datasets
+
 
 def test_logistic():
     df = datasets.iris()
-    model, report = classifiers.logistic(df, "species")
+    _model, report = classifiers.logistic(df, "species")
     assert "accuracy" in report
     assert "f1" in report
     assert "macro_f1" in report
@@ -23,7 +24,7 @@ def test_detailed_report():
 
 def test_quick_tune():
     df = datasets.iris()
-    model, params, report = classifiers.quick_tune(df, "species", algo="decision_tree", n_iter=2, cv=2)
+    _model, params, report = classifiers.quick_tune(df, "species", algo="decision_tree", n_iter=2, cv=2)
     assert isinstance(params, dict)
     assert "accuracy" in report
 

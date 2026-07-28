@@ -103,6 +103,7 @@ def test_export_writes_and_script_is_valid_python(tmp_path, iris_model):
         text=True,
         cwd=tmp_path,
         timeout=300,
+        check=False,
     )
     assert result.returncode == 0, result.stderr
     assert "accuracy:" in result.stdout

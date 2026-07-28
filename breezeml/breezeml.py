@@ -7,26 +7,36 @@ Created by Akash Anipakalu Giridhar
 """
 from __future__ import annotations
 
+import joblib
 import numpy as np
 import pandas as pd
-import joblib
-
-from ._validation import check_df_target
-from ._preprocessing import _detect_types, _build_preprocessor
-from ._meta import build_meta
-from ._narrate import narrate, format_narration
-from . import regressors
-
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import Pipeline
+from sklearn import datasets as skdatasets
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score
-from sklearn import datasets as skdatasets
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+
+from . import regressors
+from ._meta import build_meta
+from ._narrate import format_narration, narrate
+from ._preprocessing import _build_preprocessor, _detect_types
+from ._validation import check_df_target
 
 __all__ = [
-    "classify", "regress", "fit", "predict", "from_csv",
-    "report", "save", "load", "auto", "creator", "datasets", "Model", "EasyModel"
+    "EasyModel",
+    "Model",
+    "auto",
+    "classify",
+    "creator",
+    "datasets",
+    "fit",
+    "from_csv",
+    "load",
+    "predict",
+    "regress",
+    "report",
+    "save"
 ]
 
 

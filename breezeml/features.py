@@ -6,7 +6,12 @@ from __future__ import annotations
 import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
-from sklearn.feature_selection import RFE, chi2, mutual_info_classif, mutual_info_regression
+from sklearn.feature_selection import (
+    RFE,
+    chi2,
+    mutual_info_classif,
+    mutual_info_regression,
+)
 from sklearn.inspection import permutation_importance
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MinMaxScaler, PolynomialFeatures, StandardScaler

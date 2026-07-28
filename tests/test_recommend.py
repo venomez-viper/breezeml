@@ -5,7 +5,6 @@ import pytest
 
 from breezeml import recommend
 
-
 # --------------------------------------------------------------- fixtures
 
 def _two_group_ratings(n_users=50, n_items=30, seed=42):
@@ -15,7 +14,7 @@ def _two_group_ratings(n_users=50, n_items=30, seed=42):
     15..29. This gives clear structure the SVD should recover.
     """
     rng = np.random.default_rng(seed)
-    group_a_items = list(range(0, n_items // 2))
+    group_a_items = list(range(n_items // 2))
     group_b_items = list(range(n_items // 2, n_items))
     rows = []
     for u in range(n_users):
@@ -71,7 +70,7 @@ def test_cold_start_report():
     assert report["cold_start"] is True
     assert report["method"] == "popularity"
     assert len(report["recommendations"]) == 5
-    assert "note" in report and report["note"]
+    assert report.get("note")
 
 
 def test_known_user_report_is_svd():
@@ -107,7 +106,7 @@ def test_stats_shape_and_density():
 # ---------------------------------------------------------------- implicit
 
 def test_implicit_path_works():
-    df, group_a_items, _ = _two_group_ratings()
+    df, _group_a_items, _ = _two_group_ratings()
     rec = recommend.collaborative_filter(df, "user", "item", rating_col=None, show=False)
 
     assert rec.stats["implicit"] is True

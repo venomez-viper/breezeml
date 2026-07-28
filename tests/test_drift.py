@@ -19,7 +19,7 @@ def test_reference_stats_stored(iris_model):
     ref = model.meta["reference"]
     assert ref["numeric"], "numeric reference distributions missing"
     assert ref["n_rows"] == 150
-    for col, stats in ref["numeric"].items():
+    for stats in ref["numeric"].values():
         assert len(stats["bin_edges"]) == len(stats["bin_props"]) + 1
         assert abs(sum(stats["bin_props"]) - 1.0) < 1e-6
 
@@ -85,8 +85,9 @@ def test_old_model_without_reference():
 
 def test_deploy_exports_reference_and_drift_endpoint(tmp_path, iris_model):
     pytest.importorskip("fastapi")
-    from fastapi.testclient import TestClient
     import os
+
+    from fastapi.testclient import TestClient
 
     model, df = iris_model
     out = tmp_path / "api"

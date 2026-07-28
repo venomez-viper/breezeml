@@ -36,7 +36,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "pytest-cov", "ruff", "mkdocs-material", "mkdocstrings[python]", "fastapi>=0.100", "httpx", "mcp>=1.0; python_version >= '3.10'", "optuna>=3.0", "matplotlib"]
+dev = ["pytest>=7.0", "pytest-cov", "ruff>=0.15,<0.17", "mkdocs-material", "mkdocstrings[python]", "fastapi>=0.100", "httpx", "mcp>=1.0; python_version >= '3.10'", "optuna>=3.0", "matplotlib"]
 nlp = ["sentence-transformers"]
 explain = ["shap", "matplotlib"]
 plot = ["matplotlib"]
@@ -63,3 +63,25 @@ include = ["breezeml*"]
 
 [tool.setuptools.package-data]
 breezeml = ["py.typed"]
+
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+ignore = [
+  # Defensive fallbacks are deliberate throughout this codebase: one metric,
+  # detector, or plot backend failing must never take down the whole report.
+  # See report.py's "never let one metric kill the report" pattern.
+  "BLE001",  # blind `except Exception`
+  "S110",    # `try/except/pass`
+  # Pre-2.0 convention across the public API (`x: int = None`). Migrating to
+  # `X | None` is real, worthwhile cleanup but touches ~50 signatures at
+  # once; tracked as a dedicated follow-up rather than done inline here.
+  "RUF013",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# These tests exec() a FastAPI app the test itself just wrote to disk
+# (deploy()/export() smoke tests), never external input.
+"tests/test_deploy.py" = ["S102"]
+"tests/test_drift.py" = ["S102"]

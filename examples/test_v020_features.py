@@ -3,6 +3,7 @@ BreezeML v0.2.0 — Test all new classification features.
 Run: python examples/test_v020_features.py
 """
 import sys
+
 sys.path.insert(0, ".")
 
 from breezeml import classifiers, datasets

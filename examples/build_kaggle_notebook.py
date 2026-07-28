@@ -47,7 +47,10 @@ The core installs with four dependencies: scikit-learn, pandas, numpy, joblib. T
 
 Nothing special yet. The usual Titanic training set."""),
 
-    code("""import pandas as pd
+    code("""from pathlib import Path
+
+import pandas as pd
+
 import breezeml
 
 df = pd.read_csv("/kaggle/input/titanic/train.csv")
@@ -97,7 +100,7 @@ pd.DataFrame(leaderboard).head(10)"""),
 `card()` documents what the model is, how it was evaluated, and the caveats it auto-detected. The things you are supposed to disclose, written for you."""),
 
     code("""model.card("MODEL_CARD.md")
-print(open("MODEL_CARD.md").read())"""),
+print(Path("MODEL_CARD.md").read_text())"""),
 
     md("""## 6. Graduate: export to pure scikit-learn
 
@@ -106,7 +109,7 @@ print(open("MODEL_CARD.md").read())"""),
 The library is built to be outgrown. When you are ready to write scikit-learn by hand, you leave with everything."""),
 
     code("""model.export("train_sklearn.py")
-print(open("train_sklearn.py").read())"""),
+print(Path("train_sklearn.py").read_text())"""),
 
     md("""## The path onward
 

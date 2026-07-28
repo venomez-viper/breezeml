@@ -22,7 +22,6 @@ from breezeml import (
 )
 from breezeml.explain import partial_dependence, permutation_importance
 
-
 # ------------------------------------------------------------------ audit
 
 def test_audit_clean_data():
@@ -230,7 +229,7 @@ def test_self_train_runs_and_reports_baseline():
     df = datasets.breast_cancer()
     df = df.sample(400, random_state=42).reset_index(drop=True)
     df.loc[80:, "label"] = np.nan  # 80 labeled, rest unlabeled
-    model, report = semisupervised.self_train(df, "label", show=False)
+    _model, report = semisupervised.self_train(df, "label", show=False)
     assert report["n_labeled"] == 80
     assert report["n_unlabeled"] == 320
     assert "supervised_baseline_accuracy" in report
@@ -271,13 +270,13 @@ def test_cli_train_and_audit(tmp_path):
     out = tmp_path / "model.joblib"
     result = subprocess.run(
         [sys.executable, "-m", "breezeml.cli", "train", str(csv), "--target", "species", "--out", str(out)],
-        capture_output=True, text=True, timeout=300,
+        capture_output=True, text=True, timeout=300, check=False,
     )
     assert result.returncode == 0, result.stderr
     assert out.exists()
     result = subprocess.run(
         [sys.executable, "-m", "breezeml.cli", "audit", str(csv), "--target", "species"],
-        capture_output=True, text=True, timeout=300,
+        capture_output=True, text=True, timeout=300, check=False,
     )
     assert result.returncode == 0, result.stderr
     assert "Data Audit" in result.stdout

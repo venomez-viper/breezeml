@@ -7,16 +7,6 @@ deploy scikit-learn models without drowning in boilerplate.
 __version__ = "2.0.0"
 __author__ = "Akash Anipakalu Giridhar"
 
-from .breezeml import auto, classify, creator, datasets, fit, from_csv, load, predict, regress, save, Model, EasyModel
-from .report import report, Report
-from .export import export
-from .card import card
-from .deploy import deploy
-from .automl import automl
-from ._fun import fortune, haiku, sensei, zen
-from ._guide import guide
-from .audit import audit, contamination
-from .blend import blend
 from . import (
     active,
     anomaly,
@@ -41,54 +31,77 @@ from . import (
     timeseries,
     track,
 )
+from ._fun import fortune, haiku, sensei, zen
+from ._guide import guide
+from .audit import audit, contamination
+from .automl import automl
+from .blend import blend
+from .breezeml import (
+    EasyModel,
+    Model,
+    auto,
+    classify,
+    creator,
+    datasets,
+    fit,
+    from_csv,
+    load,
+    predict,
+    regress,
+    save,
+)
+from .card import card
+from .deploy import deploy
+from .export import export
+from .report import Report, report
 
 __all__ = [
-    "fit",
-    "predict",
-    "auto",
-    "save",
-    "load",
-    "datasets",
-    "creator",
-    "classify",
-    "regress",
-    "from_csv",
-    "report",
-    "Report",
-    "Model",
     "EasyModel",
-    "export",
-    "card",
-    "deploy",
-    "automl",
-    "classifiers",
-    "clustering",
-    "regressors",
-    "features",
-    "text",
-    "explain",
-    "plot",
-    "timeseries",
-    "drift",
-    "zen",
-    "haiku",
-    "fortune",
-    "sensei",
-    "guide",
-    "audit",
-    "contamination",
-    "blend",
-    "fairness",
-    "imbalance",
-    "anomaly",
-    "semisupervised",
-    "track",
-    "significance",
-    "multi",
-    "recommend",
-    "survival",
-    "conformal",
+    "Model",
+    "Report",
     "active",
+    "anomaly",
+    "audit",
+    "auto",
     "autofeat",
+    "automl",
+    "blend",
+    "card",
     "causal",
+    "classifiers",
+    "classify",
+    "clustering",
+    "conformal",
+    "contamination",
+    "creator",
+    "datasets",
+    "deploy",
+    "drift",
+    "explain",
+    "export",
+    "fairness",
+    "features",
+    "fit",
+    "fortune",
+    "from_csv",
+    "guide",
+    "haiku",
+    "imbalance",
+    "load",
+    "multi",
+    "plot",
+    "predict",
+    "recommend",
+    "regress",
+    "regressors",
+    "report",
+    "save",
+    "semisupervised",
+    "sensei",
+    "significance",
+    "survival",
+    "text",
+    "timeseries",
+    "track",
+    "zen",
 ]

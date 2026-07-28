@@ -24,7 +24,7 @@ from sklearn.svm import OneClassSVM
 
 from ._progress import ProgressBar
 
-__all__ = ["isolation_forest", "local_outlier_factor", "one_class_svm", "elliptic_envelope", "compare"]
+__all__ = ["compare", "elliptic_envelope", "isolation_forest", "local_outlier_factor", "one_class_svm"]
 
 
 def _prep(df: pd.DataFrame) -> np.ndarray:
@@ -118,9 +118,9 @@ def compare(df: pd.DataFrame, contamination: float = 0.05, show: bool = True, pr
         "detectors": results,
         "consensus_votes": consensus,
         "unanimous_indices": unanimous.index.tolist(),
-        "n_unanimous": int(len(unanimous)),
+        "n_unanimous": len(unanimous),
         "majority_indices": majority.index.tolist(),
-        "n_majority": int(len(majority)),
+        "n_majority": len(majority),
     }
     if show:
         print(f"\nBreezeML Anomaly Consensus ({len(df)} rows, contamination={contamination})")

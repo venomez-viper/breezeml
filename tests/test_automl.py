@@ -77,6 +77,6 @@ def test_automl_optuna_backend_or_clear_error():
         with pytest.raises(ImportError, match="breezeml\\[automl\\]"):
             breezeml.automl(df, "species", time_budget=10, backend="optuna", show=False)
     else:
-        model, report = breezeml.automl(df, "species", time_budget=15, backend="optuna", show=False)
+        _model, report = breezeml.automl(df, "species", time_budget=15, backend="optuna", show=False)
         assert report["backend"] == "optuna"
         assert report["best_model"] is not None

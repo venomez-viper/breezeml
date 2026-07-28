@@ -1,4 +1,5 @@
-from breezeml import datasets, fit, predict, auto, report
+from breezeml import auto, datasets, fit, predict, report
+
 
 def test_classify_and_predict():
     df = datasets.iris()

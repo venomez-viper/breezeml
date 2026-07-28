@@ -521,7 +521,7 @@ forecast.round(0)"""),
 def main():
     out_dir = Path(__file__).parent / "notebooks"
     out_dir.mkdir(exist_ok=True)
-    for slug, nb_def in NOTEBOOKS.items():
+    for nb_def in NOTEBOOKS.values():
         nb = {
             "nbformat": 4,
             "nbformat_minor": 5,

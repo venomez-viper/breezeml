@@ -19,7 +19,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-__all__ = ["log", "runs", "leaderboard", "best", "clear"]
+__all__ = ["best", "clear", "leaderboard", "log", "runs"]
 
 _DIR = ".breezeml"
 _FILE = "runs.json"

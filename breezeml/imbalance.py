@@ -23,7 +23,7 @@ from sklearn.model_selection import train_test_split
 
 from ._validation import check_df_target
 
-__all__ = ["summary", "tune_threshold", "calibrate", "cost_report", "predict_with_threshold"]
+__all__ = ["calibrate", "cost_report", "predict_with_threshold", "summary", "tune_threshold"]
 
 
 def _binary_setup(model, df, target):
@@ -72,7 +72,7 @@ def tune_threshold(model, df: pd.DataFrame, target: str, metric: str = "f1", sho
     training rows.
     """
     pipeline, X, y, positive, pos_index = _binary_setup(model, df, target)
-    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
+    _X_tr, X_te, _y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
     proba = pipeline.predict_proba(X_te)[:, pos_index]
     y_bin = (y_te == positive).astype(int)
 
@@ -160,7 +160,7 @@ def cost_report(
     ``cost_report(model, df, "fraud", fp_cost=1, fn_cost=25)``.
     """
     pipeline, X, y, positive, pos_index = _binary_setup(model, df, target)
-    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
+    _X_tr, X_te, _y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
     proba = pipeline.predict_proba(X_te)[:, pos_index]
     y_bin = (y_te == positive).astype(int).to_numpy()
 

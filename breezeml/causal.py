@@ -69,7 +69,7 @@ from sklearn.linear_model import LogisticRegression
 
 from ._validation import check_df_target
 
-__all__ = ["estimate_ate", "uplift", "check_confounding", "TLearnerPair"]
+__all__ = ["TLearnerPair", "check_confounding", "estimate_ate", "uplift"]
 
 _SMD_FLAG = 0.1          # |standardized mean difference| above this = imbalance
 _PROPENSITY_CLIP = (0.02, 0.98)
@@ -378,7 +378,7 @@ def uplift(
     overall_ate = _naive_ate(df, treatment, outcome)
 
     n = len(df)
-    n_top = max(1, int(round(n * k)))
+    n_top = max(1, round(n * k))
     order = np.argsort(cate)[::-1]  # highest predicted uplift first
     top = order[:n_top]
     top_t = t[top] == 1
@@ -522,7 +522,7 @@ def check_confounding(
         print(f"  {'covariate':<32}{'SMD':>10}   flag")
         for col in sorted(smd, key=lambda c: abs(smd[c]), reverse=True):
             flag = "IMBALANCED" if abs(smd[col]) > _SMD_FLAG else "ok"
-            print(f"  {str(col):<32}{smd[col]:>10.4f}   {flag}")
+            print(f"  {col!s:<32}{smd[col]:>10.4f}   {flag}")
         print("-" * 68)
         if not looks_randomized:
             print("  !! WARNING: covariate imbalance detected. Treatment was")

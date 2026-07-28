@@ -1,7 +1,9 @@
 import pytest
+
 pytest.importorskip("matplotlib")
 
 import matplotlib
+
 matplotlib.use("Agg")
 
 from breezeml import datasets, fit, plot
@@ -16,8 +18,8 @@ def test_pr_curve_binary():
 
 
 def test_pr_curve_multiclass_raises():
-    import io
     import contextlib
+    import io
 
     df = datasets.iris()
     model = fit(df, "species")

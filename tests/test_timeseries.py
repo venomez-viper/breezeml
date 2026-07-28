@@ -80,7 +80,7 @@ def test_compare_too_short_series():
 
 def test_forecast_horizon_and_index():
     df = _synthetic()
-    model, preds, report = timeseries.forecast(df, "sales", horizon=14, date_col="date")
+    _model, preds, report = timeseries.forecast(df, "sales", horizon=14, date_col="date")
     assert len(preds) == 14
     assert preds.index[0] == pd.Timestamp("2025-01-01") + pd.Timedelta(days=200)
     assert report["beats_naive"] is True
@@ -89,7 +89,7 @@ def test_forecast_horizon_and_index():
 
 def test_forecast_without_dates():
     df = _synthetic(dates=False)
-    model, preds, report = timeseries.forecast(df, "sales", horizon=5)
+    _model, preds, report = timeseries.forecast(df, "sales", horizon=5)
     assert len(preds) == 5
     assert "mae" in report
 

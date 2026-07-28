@@ -49,7 +49,7 @@ import pandas as pd
 
 from ._validation import check_df_target
 
-__all__ = ["kaplan_meier", "groups_kaplan_meier", "check_censoring"]
+__all__ = ["check_censoring", "groups_kaplan_meier", "kaplan_meier"]
 
 Z_95 = 1.959963984540054  # 1.96, the 97.5th percentile of the standard normal
 
@@ -181,7 +181,7 @@ def check_censoring(df: pd.DataFrame, duration_col: str, event_col: str,
     systematically UNDER-estimates survival time (and over-estimates the
     hazard).
     """
-    durations, events = _extract_survival(df, duration_col, event_col)
+    _durations, events = _extract_survival(df, duration_col, event_col)
     n_total = len(events)
     n_censored = int(np.sum(events == 0))
     rate = float(n_censored / n_total) if n_total else 0.0

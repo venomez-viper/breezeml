@@ -23,7 +23,7 @@ from sklearn.model_selection import KFold, StratifiedKFold, cross_val_score
 
 from ._validation import check_df_target
 
-__all__ = ["report", "Report"]
+__all__ = ["Report", "report"]
 
 _LEVEL = {"SHIP": 0, "WARN": 1, "STOP": 2}
 _BANNER = {

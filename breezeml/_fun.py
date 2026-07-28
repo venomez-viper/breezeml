@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import random
 
-__all__ = ["zen", "haiku", "fortune", "sensei"]
+__all__ = ["fortune", "haiku", "sensei", "zen"]
 
 
 _SAKURA = r"""
