@@ -110,6 +110,25 @@ def test_export_writes_and_script_is_valid_python(tmp_path, iris_model):
     assert (tmp_path / "model.joblib").exists()
 
 
+def test_export_windows_path_produces_valid_python(tmp_path, iris_model):
+    """Regression test for issue #10: backslash paths must not corrupt the script."""
+    model, _, df = iris_model
+    csv_path = tmp_path / "iris.csv"
+    df.to_csv(csv_path, index=False)
+    script_path = tmp_path / "train.py"
+
+    # Use a genuine Windows-style path with backslashes (no manual escaping)
+    windows_style_path = "C:\\Users\\College\\data.csv"
+    breezeml.export(model, str(script_path), data_path=windows_style_path)
+
+    code = script_path.read_text(encoding="utf-8")
+    # The generated file must be valid Python source
+    compile(code, str(script_path), "exec")
+
+    # The DATA_PATH line should safely round-trip via repr()
+    assert f"DATA_PATH = {windows_style_path!r}" in code
+
+
 def test_export_regression(tmp_path, diabetes_model):
     model, _, _ = diabetes_model
     from breezeml.export import export_code
